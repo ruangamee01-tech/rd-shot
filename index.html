@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RD Shot</title>
+
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+ font-family:Arial,sans-serif;
+}
+
+body{
+ min-height:100vh;
+ background:
+ radial-gradient(circle at top,#123747,#04060b 60%);
+ color:#fff;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+}
+
+.app{
+ width:370px;
+ max-width:94%;
+ padding:24px;
+ border:1px solid #00eaff;
+ border-radius:22px;
+ background:rgba(5,12,20,.96);
+ box-shadow:0 0 35px #00eaff44;
+}
+
+.logo{
+ text-align:center;
+ font-size:29px;
+ font-weight:bold;
+ letter-spacing:5px;
+ color:#00eaff;
+ text-shadow:0 0 15px #00eaff;
+}
+
+.brand{
+ text-align:center;
+ color:#667780;
+ font-size:10px;
+ letter-spacing:3px;
+ margin:6px 0 25px;
+}
+
+.card{
+ padding:18px;
+ border-radius:15px;
+ background:#09131d;
+ border:1px solid #163641;
+ margin-bottom:14px;
+}
+
+.center{text-align:center}
+
+.price{
+ color:#00eaff;
+ font-size:35px;
+ font-weight:bold;
+ margin:15px;
+}
+
+.info{
+ color:#9baab1;
+ font-size:13px;
+ line-height:1.6;
+}
+
+input{
+ width:100%;
+ padding:14px;
+ margin-top:10px;
+ background:#050a10;
+ color:white;
+ border:1px solid #19404d;
+ border-radius:11px;
+ outline:none;
+ text-align:center;
+}
+
+button{
+ width:100%;
+ padding:14px;
+ margin-top:12px;
+ border:0;
+ border-radius:11px;
+ background:#00dff2;
+ color:#001014;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button.secondary{
+ background:#101c25;
+ color:#00eaff;
+ border:1px solid #00eaff;
+}
+
+.hidden{
+ display:none;
+}
+
+.pix{
+ margin-top:15px;
+ padding:15px;
+ border-radius:12px;
+ border:1px dashed #00eaff;
+ background:#041016;
+ text-align:center;
+ color:#00eaff;
+ word-break:break-all;
+}
+
+.status{
+ text-align:center;
+ margin-top:13px;
+ color:#8c9aa1;
+ font-size:12px;
+}
+
+.key{
+ margin-top:15px;
+ padding:15px;
+ text-align:center;
+ border-radius:12px;
+ background:#041016;
+ border:1px solid #00eaff;
+ color:#00eaff;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+
+.timer{
+ text-align:center;
+ color:#00eaff;
+ font-size:18px;
+ margin:14px;
+ text-shadow:0 0 10px #00eaff;
+}
+
+.function{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px;
+ margin:8px 0;
+ background:#09151f;
+ border:1px solid #15313c;
+ border-radius:11px;
+}
+
+.function span{
+ font-size:13px;
+}
+
+.switch{
+ width:43px;
+ height:22px;
+ background:#222;
+ border-radius:20px;
+ cursor:pointer;
+ position:relative;
+}
+
+.switch::after{
+ content:"";
+ width:18px;
+ height:18px;
+ border-radius:50%;
+ background:#777;
+ position:absolute;
+ top:2px;
+ left:3px;
+ transition:.2s;
+}
+
+.switch.on{
+ background:#00eaff;
+ box-shadow:0 0 12px #00eaff;
+}
+
+.switch.on::after{
+ left:22px;
+ background:white;
+}
+
+.floating{
+ position:fixed;
+ right:18px;
+ bottom:18px;
+ width:50px;
+ height:50px;
+ border-radius:50%;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#00eaff;
+ color:#001014;
+ font-weight:bold;
+ box-shadow:0 0 22px #00eaff;
+}
+
+.footer{
+ text-align:center;
+ color:#00eaff;
+ font-size:10px;
+ margin-top:15px;
+ letter-spacing:2px;
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     PÁGINA DE VENDA
+========================= -->
+
+<div class="app" id="store">
+
+ <div class="logo">
+  RD SHOT
+ </div>
+
+ <div class="brand">
+  RD PRODUCTION
+ </div>
+
+ <div class="card center">
+
+  <h3>KEY RD SHOT</h3>
+
+  <div class="price">
+   R$ 1,99
+  </div>
+
+  <p class="info">
+   Acesso durante 7 dias após
+   a ativação da KEY.
+  </p>
+
+  <button onclick="checkout()">
+   COMPRAR KEY
+  </button>
+
+ </div>
+
+ <div class="card center">
+
+  <p class="info">
+   Já possui uma KEY?
+  </p>
+
+  <button
+   class="secondary"
+   onclick="login()">
+   ACESSAR PAINEL
+  </button>
+
+ </div>
+
+</div>
+
+
+<!-- =========================
+     CHECKOUT
+========================= -->
+
+<div class="app hidden" id="checkout">
+
+ <div class="logo">
+  RD SHOT
+ </div>
+
+ <div class="brand">
+  CHECKOUT
+ </div>
+
+ <div class="card">
+
+  <div class="center">
+
+   <h3>
+    KEY — 7 DIAS
+   </h3>
+
+   <div class="price">
+    R$ 1,99
+   </div>
+
+  </div>
+
+  <input
+   id="email"
+   type="email"
+   placeholder="Seu e-mail">
+
+  <input
+   id="phone"
+   type="tel"
+   placeholder="Seu telefone">
+
+  <button onclick="createPayment()">
+   PAGAR R$ 1,99
+  </button>
+
+  <div id="paymentArea"></div>
+
+  <button
+   class="secondary"
+   onclick="backStore()">
+   VOLTAR
+  </button>
+
+ </div>
+
+</div>
+
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<div class="app hidden" id="loginPage">
+
+ <div class="logo">
+  RD SHOT
+ </div>
+
+ <div class="brand">
+  ACESSO
+ </div>
+
+ <input
+  id="keyInput"
+  placeholder="DIGITE SUA KEY"
+  autocomplete="off">
+
+ <button onclick="enterPanel()">
+  ENTRAR
+ </button>
+
+ <p
+  id="loginError"
+  class="status">
+ </p>
+
+ <button
+  class="secondary"
+  onclick="backStore()">
+  VOLTAR
+ </button>
+
+</div>
+
+
+<!-- =========================
+     PAINEL
+========================= -->
+
+<div
+ class="app hidden"
+ id="panel">
+
+ <div class="logo">
+  RD SHOT
+ </div>
+
+ <div class="brand">
+  RD PRODUCTION
+ </div>
+
+ <div
+  class="timer"
+  id="timer">
+  --
+ </div>
+
+
+ <div class="function">
+
+  <span>
+   Aimbot — DEMO
+  </span>
+
+  <div
+   class="switch"
+   onclick="toggle(this)">
+  </div>
+
+ </div>
+
+
+ <div class="function">
+
+  <span>
+   Precisão Inteligente
+  </span>
+
+  <div
+   class="switch"
+   onclick="toggle(this)">
+  </div>
+
+ </div>
+
+
+ <div class="function">
+
+  <span>
+   Controle de Mira
+  </span>
+
+  <div
+   class="switch"
+   onclick="toggle(this)">
+  </div>
+
+ </div>
+
+
+ <div class="function">
+
+  <span>
+   Estabilização
+  </span>
+
+  <div
+   class="switch"
+   onclick="toggle(this)">
+  </div>
+
+ </div>
+
+
+ <div class="function">
+
+  <span>
+   Modo Reflexo
+  </span>
+
+  <div
+   class="switch"
+   onclick="toggle(this)">
+  </div>
+
+ </div>
+
+
+ <div class="function">
+
+  <span>
+   Treino de Precisão
+  </span>
+
+  <div
+   class="switch"
+   onclick="toggle(this)">
+  </div>
+
+ </div>
+
+
+ <div class="function">
+
+  <span>
+   Assistente de Mira — DEMO
+  </span>
+
+  <div
+   class="switch"
+   onclick="toggle(this)">
+  </div>
+
+ </div>
+
+
+ <button
+  class="secondary"
+  onclick="logout()">
+  SAIR
+ </button>
+
+
+ <div class="footer">
+  RD PRODUCTION • UI DEMO
+ </div>
+
+</div>
+
+
+<!-- BOTÃO FLUTUANTE -->
+
+<div class="floating">
+ RD
+</div>
+
+
+<script>
+
+/* =========================================
+   CONFIGURAÇÃO
+========================================= */
+
+const PRICE = "R$ 1,99";
+
+const VALID_KEY = "RDSHOT5";
+
+const KEY_DURATION =
+  7 * 24 * 60 * 60 * 1000;
+
+
+/* =========================================
+   NAVEGAÇÃO
+========================================= */
+
+function hideAll(){
+
+ document
+  .querySelectorAll(".app")
+  .forEach(app =>
+   app.classList.add("hidden")
+  );
+
+}
+
+
+function checkout(){
+
+ hideAll();
+
+ document
+  .getElementById("checkout")
+  .classList.remove("hidden");
+
+}
+
+
+function login(){
+
+ hideAll();
+
+ document
+  .getElementById("loginPage")
+  .classList.remove("hidden");
+
+}
+
+
+function backStore(){
+
+ hideAll();
+
+ document
+  .getElementById("store")
+  .classList.remove("hidden");
+
+}
+
+
+/* =========================================
+   CHECKOUT DEMONSTRATIVO
+========================================= */
+
+function createPayment(){
+
+ const email =
+  document
+   .getElementById("email")
+   .value
+   .trim();
+
+ const phone =
+  document
+   .getElementById("phone")
+   .value
+   .trim();
+
+ const area =
+  document
+   .getElementById("paymentArea");
+
+
+ if(!email || !phone){
+
+  area.innerHTML = `
+   <div class="status">
+    Preencha seu e-mail e telefone.
+   </div>
+  `;
+
+  return;
+ }
+
+
+ area.innerHTML = `
+
+  <div class="pix">
+
+   <strong>
+    PIX — AMBIENTE DE TESTE
+   </strong>
+
+   <br><br>
+
+   Valor:
+   <strong>
+    ${PRICE}
+   </strong>
+
+   <br><br>
+
+   Chave PIX de teste:
+
+   <br>
+
+   <strong>
+    TESTE-PIX-RD-SHOT
+   </strong>
+
+  </div>
+
+  <div class="status">
+   Esta é uma demonstração.
+   O pagamento não é processado.
+  </div>
+
+  <button onclick="demoPayment()">
+   SIMULAR PAGAMENTO
+  </button>
+
+ `;
+
+}
+
+
+/* =========================================
+   KEY DEMONSTRATIVA
+========================================= */
+
+function demoPayment(){
+
+ const expiration =
+  Date.now() + KEY_DURATION;
+
+
+ localStorage.setItem(
+  "rd_exp_" + VALID_KEY,
+  expiration
+ );
+
+
+ document
+  .getElementById("paymentArea")
+  .innerHTML = `
+
+   <div class="key">
+    ${VALID_KEY}
+   </div>
+
+   <div class="status">
+    KEY demonstrativa criada.
+    Validade: 7 dias.
+   </div>
+
+   <button
+    onclick="copyKey()">
+    COPIAR KEY
+   </button>
+
+  `;
+
+}
+
+
+function copyKey(){
+
+ navigator.clipboard
+  .writeText(VALID_KEY);
+
+ alert(
+  "KEY copiada: " + VALID_KEY
+ );
+
+}
+
+
+/* =========================================
+   ENTRAR
+========================================= */
+
+function enterPanel(){
+
+ const key =
+  document
+   .getElementById("keyInput")
+   .value
+   .trim()
+   .toUpperCase();
+
+ const error =
+  document
+   .getElementById("loginError");
+
+
+ error.innerText = "";
+
+
+ if(key !== VALID_KEY){
+
+  error.innerText =
+   "KEY inválida.";
+
+  return;
+ }
+
+
+ let expiration =
+  localStorage.getItem(
+   "rdshot_expiration"
+  );
+
+
+ /*
+  Na primeira ativação,
+  começa a contagem de 7 dias.
+ */
+
+ if(!expiration){
+
+  expiration =
+   Date.now() + KEY_DURATION;
+
+  localStorage.setItem(
+   "rdshot_expiration",
+   expiration
+  );
+
+ }
+
+
+ if(
+  Date.now() >=
+  Number(expiration)
+ ){
+
+  error.innerText =
+   "KEY expirada.";
+
+  return;
+ }
+
+
+ localStorage.setItem(
+  "rd_active",
+  VALID_KEY
+ );
+
+
+ openPanel();
+
+}
+
+
+/* =========================================
+   PAINEL
+========================================= */
+
+function openPanel(){
+
+ document
+  .getElementById("loginPage")
+  .classList.add("hidden");
+
+ document
+  .getElementById("store")
+  .classList.add("hidden");
+
+ document
+  .getElementById("checkout")
+  .classList.add("hidden");
+
+ document
+  .getElementById("panel")
+  .classList.remove("hidden");
+
+ startTimer();
+
+}
+
+
+/* =========================================
+   CONTADOR
+========================================= */
+
+function startTimer(){
+
+ const expiration =
+  Number(
+   localStorage.getItem(
+    "rdshot_expiration"
+   )
+  );
+
+ const timer =
+  document
+   .getElementById("timer");
+
+
+ function update(){
+
+  const remaining =
+   expiration - Date.now();
+
+
+  if(remaining <= 0){
+
+   timer.innerText =
+    "KEY EXPIRADA";
+
+   logout();
+
+   return;
+  }
+
+
+  const days =
+   Math.floor(
+    remaining /
+    (1000*60*60*24)
+   );
+
+
+  const hours =
+   Math.floor(
+    remaining /
+    (1000*60*60) % 24
+   );
+
+
+  const minutes =
+   Math.floor(
+    remaining /
+    (1000*60) % 60
+   );
+
+
+  const seconds =
+   Math.floor(
+    remaining /
+    1000 % 60
+   );
+
+
+  timer.innerText =
+   `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+ }
+
+
+ update();
+
+ setInterval(
+  update,
+  1000
+ );
+
+}
+
+
+/* =========================================
+   CONTROLES
+========================================= */
+
+function toggle(element){
+
+ element.classList.toggle("on");
+
+}
+
+
+/* =========================================
+   SAIR
+========================================= */
+
+function logout(){
+
+ localStorage.removeItem(
+  "rd_active"
+ );
+
+ hideAll();
+
+ login();
+
+}
+
+</script>
+
+</body>
+</html>
